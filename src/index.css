@@ -1,0 +1,34 @@
+/* Importar Cormorant Garamond para títulos */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+html {
+  /* Forzar scrollbar siempre visible para evitar cambios de layout */
+  overflow-y: scroll;
+  /* Reservar espacio solo del lado del scrollbar (derecha en LTR) */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  /* Fuente base del sitio: Montserrat */
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #000;
+  color: white;
+  /* Prevenir cambios horizontales de layout */
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Tipografía para títulos: Montserrat (igual que el contenido) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

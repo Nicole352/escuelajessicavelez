@@ -1,0 +1,568 @@
+/* ============================================
+   RESPONSIVE STYLES FOR ADMIN PANEL
+   ============================================ */
+
+/* Breakpoints:
+   - Mobile: 0-640px
+   - Tablet: 641-1024px
+   - Desktop: 1025px+
+*/
+
+/* ============================================
+   FONT SIZE BASE - ESCALA TODO EL PANEL
+   ============================================ */
+
+/* Escala base para pantallas grandes (1920px+) */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px; /* Aumenta ligeramente para pantallas muy grandes */
+  }
+}
+
+/* Escala normal para desktop (1025px - 1919px) */
+@media (min-width: 1025px) and (max-width: 1919px) {
+  html {
+    font-size: 16px; /* Tamaño base estándar */
+  }
+}
+
+/* Escala reducida para laptops pequeñas (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  html {
+    font-size: 14px; /* Reduce todo un 12.5% */
+  }
+}
+
+/* Escala para tablets (641px - 768px) */
+@media (min-width: 641px) and (max-width: 768px) {
+  html {
+    font-size: 13px; /* Reduce todo un 18.75% */
+  }
+}
+
+/* Escala para móviles (0 - 640px) */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px; /* Móvil mantiene tamaño legible */
+  }
+}
+
+/* ============================================
+   GRID RESPONSIVE
+   ============================================ */
+
+/* Grid de 4 columnas -> 2 en tablet -> 1 en móvil */
+.responsive-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 1024px) {
+  .responsive-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Grid de 3 columnas -> 2 en tablet -> 1 en móvil */
+.responsive-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 1024px) {
+  .responsive-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Grid de 2 columnas -> 1 en móvil */
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .responsive-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Grid auto-fit (se adapta automáticamente) */
+.responsive-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .responsive-grid-auto {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   FLEX RESPONSIVE
+   ============================================ */
+
+.responsive-flex {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.responsive-flex-column-mobile {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .responsive-flex-column-mobile {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   SPACING RESPONSIVE
+   ============================================ */
+
+.responsive-padding {
+  padding: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .responsive-padding {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-padding {
+    padding: 1rem;
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY RESPONSIVE
+   ============================================ */
+
+.responsive-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .responsive-title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-title {
+    font-size: 1.5rem;
+  }
+}
+
+.responsive-subtitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .responsive-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+/* ============================================
+   TABLE RESPONSIVE
+   ============================================ */
+
+.responsive-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+/* Scrollbar personalizado para tablas */
+.responsive-table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.responsive-table-container::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+
+.responsive-table-container::-webkit-scrollbar-thumb {
+  background: rgba(239, 68, 68, 0.4);
+  border-radius: 4px;
+}
+
+.responsive-table-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.6);
+}
+
+/* Scrollbar más visible en tablet/móvil */
+@media (max-width: 1024px) {
+  .responsive-table-container::-webkit-scrollbar {
+    height: 8px;
+  }
+  
+  .responsive-table-container::-webkit-scrollbar-thumb {
+    background: rgba(239, 68, 68, 0.6);
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-table-container table {
+    font-size: 0.8rem;
+  }
+  
+  .responsive-table-container th,
+  .responsive-table-container td {
+    padding: 0.5rem 0.375rem !important;
+    white-space: nowrap;
+  }
+  
+  /* Hacer los botones más pequeños en móvil */
+  .responsive-table-container button {
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* ============================================
+   BUTTONS RESPONSIVE
+   ============================================ */
+
+.responsive-button-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .responsive-button-group {
+    flex-direction: column;
+  }
+  
+  .responsive-button-group button {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   FILTERS RESPONSIVE
+   ============================================ */
+
+.responsive-filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .responsive-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .responsive-filters > * {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   CARDS RESPONSIVE
+   ============================================ */
+
+.responsive-card {
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+@media (max-width: 640px) {
+  .responsive-card {
+    border-radius: 0.625rem;
+    padding: 0.75rem;
+  }
+}
+
+/* ============================================
+   MODALS RESPONSIVE
+   ============================================ */
+
+/* Overlay del modal - Base */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  z-index: 99999;
+  padding: 0;
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.65);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Contenido del modal - Base */
+.modal-content {
+  position: relative;
+  background: var(--admin-bg-secondary, linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 100%));
+  border: 1px solid var(--admin-border, rgba(239, 68, 68, 0.3));
+  border-radius: 12px;
+  width: 60vw;
+  max-width: 60vw;
+  max-height: 90vh;
+  padding: 1rem 1.5rem;
+  margin: 1rem auto;
+  color: var(--admin-text-primary, #fff);
+  box-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.7);
+  overflow-y: auto;
+  overflow-x: hidden;
+  animation: scaleIn 0.3s ease-out;
+  -webkit-overflow-scrolling: touch;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Modal en móvil */
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+  
+  .modal-content {
+    width: 92vw;
+    max-width: 92vw;
+    max-height: 82vh;
+    padding: 0.75rem 0.875rem;
+    border-radius: 10px;
+  }
+  
+  /* Fuentes más pequeñas en modal móvil */
+  .modal-content h3 {
+    font-size: 0.9rem;
+  }
+  
+  .modal-content label {
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+  }
+  
+  .modal-content input,
+  .modal-content select,
+  .modal-content textarea {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  
+  .modal-content button {
+    font-size: 0.85rem;
+    padding: 9px 12px;
+  }
+  
+  .responsive-modal {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Header del modal más compacto */
+  .responsive-modal > div:first-child {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+  
+  /* Título del modal legible */
+  .responsive-modal h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  
+  /* Iconos en el header */
+  .responsive-modal > div:first-child svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  /* Formularios dentro de modales */
+  .responsive-modal form {
+    gap: 10px;
+  }
+  
+  /* Grid de 3 columnas a 1 columna en móvil */
+  .responsive-modal form > div[style*="grid"] {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    column-gap: 0;
+  }
+  
+  /* Todos los campos de formulario a ancho completo */
+  .responsive-modal form > div > div {
+    grid-column: 1 / -1;
+  }
+  
+  /* Inputs y selects legibles en móvil */
+  .responsive-modal input,
+  .responsive-modal select,
+  .responsive-modal textarea {
+    font-size: 16px; /* Evita zoom en iOS */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Labels legibles */
+  .responsive-modal label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Iconos en labels */
+  .responsive-modal label svg {
+    width: 12px;
+    height: 12px;
+  }
+  
+  /* Botones en modales móviles */
+  .responsive-modal button[type="submit"],
+  .responsive-modal button[type="button"] {
+    font-size: 0.9rem;
+    font-weight: 600;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Iconos en botones */
+  .responsive-modal button svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Móviles muy pequeños (iPhone SE, etc) */
+@media (max-width: 375px) {
+  .responsive-modal h3 {
+    font-size: 0.85rem;
+  }
+  
+  .responsive-modal label {
+    font-size: 0.75rem;
+  }
+  
+  .responsive-modal form > div {
+    gap: 8px;
+  }
+}
+
+/* Modal en tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .responsive-modal {
+    width: 90vw !important;
+    max-width: 600px !important;
+    max-height: 85vh !important;
+  }
+}
+
+/* ============================================
+   HIDE/SHOW ELEMENTS
+   ============================================ */
+
+.hide-mobile {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+.show-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .show-mobile {
+    display: block !important;
+  }
+}
+
+.hide-tablet {
+  display: block;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+.hide-desktop {
+  display: block;
+}
+
+@media (min-width: 1025px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* ============================================
+   PAGINATION SPACING
+   ============================================ */
+
+/* Reducir espacio entre contenido y paginación */
+.pagination-container {
+  margin-top: 1rem !important;
+  padding-top: 0.75rem !important;
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 1024px) {
+  .pagination-container {
+    margin-top: 0.75rem !important;
+    padding-top: 0.5rem !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .pagination-container {
+    margin-top: 0.5rem !important;
+    padding-top: 0.5rem !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Eliminar padding inferior del contenedor principal cuando hay paginación */
+.responsive-padding:has(.pagination-container:last-child) {
+  padding-bottom: 0 !important;
+}
+
+/* Alternativa: eliminar padding inferior del AdminThemeWrapper cuando termina con paginación */
+.admin-theme-wrapper > div:has(> .pagination-container:last-of-type) {
+  padding-bottom: 0 !important;
+}
